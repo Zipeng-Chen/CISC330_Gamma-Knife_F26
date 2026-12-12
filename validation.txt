@@ -1,0 +1,24 @@
+test_axes_and_skin (beam_geometry.test_geometry.GeometryTests.test_axes_and_skin) ... ok
+test_fixture_convergence (beam_geometry.test_geometry.GeometryTests.test_fixture_convergence) ... ok
+test_html_and_encoded_array (beam_geometry.test_geometry.GeometryTests.test_html_and_encoded_array) ... ok
+test_incomplete_trace (beam_geometry.test_geometry.GeometryTests.test_incomplete_trace) ... ok
+test_invalid_geometry (beam_geometry.test_geometry.GeometryTests.test_invalid_geometry) ... ok
+test_misses (beam_geometry.test_geometry.GeometryTests.test_misses) ... ok
+test_oblique (beam_geometry.test_geometry.GeometryTests.test_oblique) ... ok
+test_signed_depth_and_radius (beam_geometry.test_geometry.GeometryTests.test_signed_depth_and_radius) ... ok
+test_ranking_csv (beam_safety.test_export.ExportTests.test_ranking_csv) ... ok
+test_clip_at_skin (beam_safety.test_safety.SafetyTests.test_clip_at_skin) ... ok
+test_offset_convergence (beam_safety.test_safety.SafetyTests.test_offset_convergence) ... ok
+test_sorted_and_blocked (beam_safety.test_safety.SafetyTests.test_sorted_and_blocked) ... ok
+test_sphere_inside_cylinder (beam_safety.test_safety.SafetyTests.test_sphere_inside_cylinder) ... ok
+test_tangent_and_outside (beam_safety.test_safety.SafetyTests.test_tangent_and_outside) ... ok
+test_thin_coaxial_beam (beam_safety.test_safety.SafetyTests.test_thin_coaxial_beam) ... ok
+test_fixture_and_cache (point_dose.test_dose.DoseTests.test_fixture_and_cache) ... ok
+test_no_contribution (point_dose.test_dose.DoseTests.test_no_contribution) ... ok
+test_single (point_dose.test_dose.DoseTests.test_single) ... ok
+test_sum (point_dose.test_dose.DoseTests.test_sum) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.194s
+
+OK
