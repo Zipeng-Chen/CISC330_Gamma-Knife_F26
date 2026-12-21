@@ -1,6 +1,6 @@
 # CISC/CMPE 330 · Gamma Knife planning
 
-Python implementation of the course's simplified cobalt-60 model. All coordinates use MRI RAS in millimetres. Time is in minutes and absorbed dose is in Gy. This simulation is for coursework only.
+All coordinates use MRI RAS in millimetres. Time is in minutes and absorbed dose is in Gy. This simulation is for coursework only.
 
 **Result.** One shot at (−30, 60, 0) mm with 122 active beams and a 30 mm nominal diameter meets the three sampled dose criteria at 103.0 minutes. The minimum PTV dose is 40.014 Gy, maximum OAR dose is 8.409 Gy and maximum dose on the 35 mm shell is 19.690 Gy. The [plan analysis](planning/README.md) discusses the small coverage margin and 77.668 Gy target peak.
 
