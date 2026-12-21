@@ -19,7 +19,7 @@ class DoseModel:
 
 def beam_rate(beam, point, model):
     depth, radial = beam.coordinates(point)
-    if depth < 0 or depth > beam.length:
+    if depth < 0 or depth > beam.length or not beam.contains(point):
         return 0.
     return model.gy_per_min * model.daf(depth) * model.rdf(radial)
 

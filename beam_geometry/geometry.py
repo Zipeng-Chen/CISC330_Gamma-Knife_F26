@@ -6,6 +6,7 @@ from typing import Sequence
 Vector = tuple[float, float, float]
 HEAD_AXES = (80., 100., 80.)
 ORIGIN = (0., 0., 0.)
+PTV_RADIUS = 15.
 ISOCENTER = (-30., 60., 0.)
 
 
@@ -30,11 +31,17 @@ def along(p, u, t):
 
 @dataclass(frozen=True)
 class Beam:
-    id: int
+    id: int | str
     source: Vector
     direction: Vector
     entry: Vector
     length: float  # Entry to exit, in mm
+    axes: Vector = HEAD_AXES
+    center: Vector = ORIGIN
+
+    def contains(self, point):
+        scaled = (x/a for x,a in zip(difference(vector(point),self.center), self.axes))
+        return sum(x*x for x in scaled) <= 1.+1e-12
 
     def coordinates(self, point):
         """Signed depth from entry and perpendicular distance to the centerline."""
@@ -61,4 +68,4 @@ def prepare_beam(beam_id, source, isocenter, axes=HEAD_AXES, center=ORIGIN):
     root = sqrt(disc)
     first = c / (-b + root)
     last = (-b + root) / a
-    return Beam(beam_id, source, u, along(source, u, first), last - first)
+    return Beam(beam_id, source, u, along(source, u, first), last - first, axes, center)

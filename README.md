@@ -1,49 +1,42 @@
-# CISC330_Gamma-Knife_F26
+# CISC/CMPE 330 · Gamma Knife planning
 
-# Gamma Knife planning · Part A
+Python implementation of the course's simplified cobalt-60 model. All coordinates use MRI RAS in millimetres. Time is in minutes and absorbed dose is in Gy. This simulation is for coursework only.
 
-This Python port covers the 50-point geometry and point-dose portion of the CISC/CMPE 330 assignment. It uses the Python 3.10+ standard library. Distances are in millimetres, time is in minutes, and dose is in Gy.
+**Result.** One shot at (−30, 60, 0) mm with 122 active beams and a 30 mm nominal diameter meets the three sampled dose criteria at 103.0 minutes. The minimum PTV dose is 40.014 Gy, maximum OAR dose is 8.409 Gy and maximum dose on the 35 mm shell is 19.690 Gy. The [plan analysis](planning/README.md) discusses the small coverage margin and 77.668 Gy target peak.
 
-| Task | Points | Implementation and checks |
+![Final dose slices](planning/results/slices.png)
+
+## Assignment guide
+
+| Task | Points | Code and results |
 |---|---:|---|
-| Beam directions, skin entry, radial distance and depth | 5 + 7 + 4 + 6 | [Beam geometry](beam_geometry/README.md) |
-| Beam and organ overlap volume and safety ranking | 10 | [Beam safety](beam_safety/README.md) |
-| One-beam and active-beam point dose, reusable computation | 7 + 8 + 3 | [Point dose](point_dose/README.md) |
+| Gamma Knife to MRI transform | 6 | [Registration and marker residuals](gk_to_mri/README.md) |
+| Effective rate, DAF and RDF | 4 + 4 + 4 | [Source decay and lookup tables](dose_tables/README.md) |
+| Beam directions, entry, radial distance and depth | 5 + 7 + 4 + 6 | [Geometry and checks](beam_geometry/README.md) |
+| Beam safety | 10 | [Overlap method and ranking](beam_safety/README.md) |
+| Single-beam and total point dose | 7 + 8 | [Scalar calculations](point_dose/README.md) |
+| Computation design, dose analysis and plan adjustment | 8 + 16 + 11 | [Sampling, figures and final plan](planning/README.md) |
 
-## Run from the extracted folder
+## Reproduce
+
+Run these commands from the repository root with Python 3.10 or newer. The CSV extract and reference results are included so the tests can run immediately after installing dependencies.
 
 ```powershell
+python -m pip install -r requirements.txt
 python -m unittest discover -v
+python -m gk_to_mri.registration
+python -m dose_tables
+python -m beam_safety
+python -m planning
+python -m planning.verify
 ```
 
-## Export the assignment beam ranking
+The geometry uses the instructor's **Gamma_Knife_201_Beam_Directions_Longitude_Latitude.xlsx**. Both interactive plots are illustrations. Anatomy and dose-response anchors come from the assignment handout, pages 5–6. The initial diameter is twice the PTV radius. The first scan demonstrates registration. The new planning scan has coincident frames.
 
-Place the supplied scene HTML beside this README, or pass its full path. Enter half your selected collimator diameter when prompted for the radius.
+To rebuild the [direction extract](beam_geometry/directions.csv) from the original workbook, run the following optional command before regenerating the ranking and plan.
 
 ```powershell
-$beamRadius = Read-Host "Beam radius in mm"
-python -m beam_safety ".\Gamma-Knife-Interacive-3D-Scene.html" --radius-mm $beamRadius --output beam_ranking.csv
+python -m beam_geometry.directions ".\Gamma_Knife_201_Beam_Directions_Longitude_Latitude.xlsx"
 ```
 
-The CSV contains 201 rows sorted by overlap, with original one-based beam ID, inward unit vector, skin entry, in-head path length, overlap in mm³, and the initial active flag. The importer reads the Plotly data as JSON and supports plain coordinate lists and binary-encoded numeric columns. It verifies the beam count and convergence. Preserve the original file name's spelling or pass the name of your copy.
-
-## Part B handoff
-
-```python
-from beam_geometry.scene import load_scene
-from beam_safety.safety import rank_beams
-from point_dose.dose import DoseModel, all_dose, masked_dose, rate_row
-
-def evaluate_target(scene_path, beam_radius_mm, gy_per_min, minutes, daf, rdf):
-    beams = load_scene(scene_path)
-    ranking = rank_beams(beams, beam_radius_mm)
-    active = {row.beam_id for row in ranking if row.initially_active}
-    model = DoseModel(gy_per_min, minutes, daf, rdf)
-    target = (-30, 60, 0)
-    direct_gy = all_dose(beams, target, active, model)
-    cached_rates = rate_row(beams, target, model)
-    cached_gy = masked_dose(cached_rates, beams, active, minutes)
-    return direct_gy, cached_gy
-```
-
-Part B supplies the decayed rate and the two dimensionless lookup functions. Use MRI RAS coordinates and the coincident-frame planning case. The scene is an external input to this package. The automated suite uses independent hand-calculated cases and a synthetic 201-beam fixture. See [validation](validation.txt) for the recorded run.
+[Beam mask](planning/results/mask.csv) · [3D dose array](planning/results/dose_field.npz) · [Dose-volume curves](planning/results/coverage.png) · [Boundary verification](validation.txt)

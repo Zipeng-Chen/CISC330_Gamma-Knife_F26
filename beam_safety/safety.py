@@ -4,6 +4,7 @@ from math import acos, isfinite, pi, sqrt
 
 OAR_CENTER = (0., 50., 20.)
 OAR_RADIUS = 15.
+PANELS = 2048
 
 
 def disk_area(a, b, separation):
@@ -22,7 +23,7 @@ def disk_area(a, b, separation):
     return max(0., min(pi*min(a,b)**2, area))
 
 
-def overlap(beam, beam_radius, center=OAR_CENTER, radius=OAR_RADIUS, panels=512):
+def overlap(beam, beam_radius, center=OAR_CENTER, radius=OAR_RADIUS, panels=PANELS):
     """Volume in cubic mm by composite Simpson integration along the beam."""
     if not all(isfinite(x) and x > 0 for x in (beam_radius, radius)):
         raise ValueError("Radii must be positive and finite")
@@ -48,7 +49,7 @@ def overlap(beam, beam_radius, center=OAR_CENTER, radius=OAR_RADIUS, panels=512)
 
 @dataclass(frozen=True)
 class RankedBeam:
-    beam_id: int
+    beam_id: int | str
     overlap_mm3: float
 
     @property
@@ -56,6 +57,6 @@ class RankedBeam:
         return self.overlap_mm3 == 0.
 
 
-def rank_beams(beams, beam_radius, center=OAR_CENTER, radius=OAR_RADIUS, panels=512):
+def rank_beams(beams, beam_radius, center=OAR_CENTER, radius=OAR_RADIUS, panels=PANELS):
     rows = [RankedBeam(b.id, overlap(b, beam_radius, center, radius, panels)) for b in beams]
     return sorted(rows, key=lambda r: (r.overlap_mm3, r.beam_id))

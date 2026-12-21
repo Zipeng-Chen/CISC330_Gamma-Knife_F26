@@ -1,11 +1,11 @@
 # Beam safety
 
-[Overlap calculation](safety.py) · [Tests](test_safety.py) · [CSV export](__main__.py)
+[Overlap calculation](safety.py) · [Tests](test_safety.py) · [Ranked geometry](ranking.csv)
 
-![Cross-section perpendicular to the beam showing the overlapping circular lens](overlap.svg)
+![Common area of the beam disk and the OAR cross section](overlap.svg)
 
-At axial offset z from the OAR centre, the sphere cuts a disk of radius √(R² − z²). Its centre is a fixed perpendicular distance from the beam axis. Intersect this disk with the beam disk of the chosen collimator radius. Integrate the common area along the finite in-head beam segment using composite Simpson quadrature (512 panels by default).
+At axial offset z from the OAR centre, the sphere cuts a disk of radius √(R² − z²). Its centre is a fixed perpendicular distance from the beam axis. For partial overlap, sum the two circular sectors and subtract the two triangles to obtain the lens area. Handle disjoint and contained disks separately. Integrate the common area along the finite skin-to-exit chord using composite Simpson quadrature with 2,048 panels.
 
-A zero-volume contact stays active. Positive-volume intersections start blocked. Sort by increasing volume, using beam ID to break ties. The first positive row is the first candidate to unblock. Repeat with `--panels 1024` to assess the numerical stability of closely spaced overlap estimates.
+The nominal cylinder radius is half the target diameter, 15 mm. Zero volume keeps a beam active, including a tangent. Sort positive overlaps from smallest to largest and break ties by workbook ID. The first 122 rows are active. A27 has the smallest positive overlap (about 2.94 mm³), while E06 crosses nearly the whole OAR (about 13,385 mm³). The radial dose extends beyond the nominal cylinder, so the final OAR check still matters.
 
-**Hand checks.** A radius-5 sphere completely inside the beam has volume 4π·125/3 ≈ 523.599 mm³. For a coaxial radius-3 beam the analytic volume is 4π(125 − 64)/3 ≈ 255.516 mm³. A tangent beam has zero volume. A beam whose entry plane passes through the centre of an enclosed sphere includes half its volume.
+A radius-5 sphere completely inside the beam has volume 4π × 125/3 ≈ 523.599 mm³. A coaxial radius-3 beam intersects 4π × (125 − 64)/3 ≈ 255.516 mm³. A beam whose entry plane passes through the centre of an enclosed sphere includes half its volume. The full ranking is checked again at twice the integration resolution.

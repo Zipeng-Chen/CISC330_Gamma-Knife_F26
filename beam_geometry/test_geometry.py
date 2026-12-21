@@ -1,24 +1,7 @@
-import base64
-import json
 import math
-import struct
-import tempfile
 import unittest
-from pathlib import Path
-
 from .geometry import ISOCENTER, ORIGIN, prepare_beam
-from .scene import from_trace, load_scene
-
-
-def fixture_trace(focus=ORIGIN):
-    """Independent synthetic lines. The real scene is a separate acceptance check."""
-    cols = {a:[] for a in "xyz"}
-    for i in range(201):
-        phi, theta = i*2.4, (i+.5)*math.pi/402
-        outward = (math.sin(theta)*math.cos(phi), math.sin(theta)*math.sin(phi), math.cos(theta))
-        for axis, p, v in zip("xyz", focus, outward):
-            cols[axis].extend((p+200*v, p, None))
-    return dict(type="scatter3d", **cols)
+from .directions import load_beams, validate
 
 
 class GeometryTests(unittest.TestCase):
@@ -54,27 +37,21 @@ class GeometryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 prepare_beam(1,src,focus)
 
-    def test_fixture_convergence(self):
-        beams = from_trace(fixture_trace(),ORIGIN,axes=(80,80,80))
+    def test_workbook(self):
+        beams = load_beams()
+        self.assertEqual(len(beams), 201)
         for b in beams:
-            self.assertAlmostEqual(math.hypot(*b.direction),1)
-            self.assertAlmostEqual(math.hypot(*b.entry),80)
-            self.assertAlmostEqual(b.coordinates(ORIGIN)[1],0)
+            self.assertAlmostEqual(math.hypot(*b.direction), 1)
+            self.assertAlmostEqual(b.coordinates(ISOCENTER)[1], 0)
+            self.assertGreater(b.coordinates(ISOCENTER)[0], 0)
+            self.assertAlmostEqual(sum((x/a)**2 for x,a in zip(b.entry,(80,100,80))),1)
 
-    def test_html_and_encoded_array(self):
-        trace = fixture_trace(ISOCENTER)
-        raw = b"".join(struct.pack("<d", math.nan if x is None else x) for x in trace["x"])
-        trace["x"] = {"bdata":base64.b64encode(raw).decode(), "dtype":"f8"}
-        html = '<script>Plotly.newPlot("plot",'+json.dumps([{}]*21+[trace])+',{});</script>'
-        with tempfile.TemporaryDirectory(dir=".") as tmp:
-            path = Path(tmp)/"scene.html"
-            path.write_text(html,encoding="utf-8")
-            beams = load_scene(path)
-            self.assertEqual([b.id for b in beams],list(range(1,202)))
-            for b in beams:
-                self.assertAlmostEqual(b.coordinates(ISOCENTER)[1],0)
-                self.assertAlmostEqual(sum((x/a)**2 for x,a in zip(b.entry,(80,100,80))),1)
+    def test_cardinal(self):
+        beams = {b.id:b for b in load_beams()}
+        c, s = math.cos(math.radians(21)), math.sin(math.radians(21))
+        for key, u in zip(("C09","C19","C29","C39"),[(-c,0,-s),(0,-c,-s),(c,0,-s),(0,c,-s)]):
+            self.assertLess(math.dist(beams[key].direction,u), 1e-12)
 
-    def test_incomplete_trace(self):
-        with self.assertRaisesRegex(ValueError,"201"):
-            from_trace(dict.fromkeys("xyz",[]))
+    def test_incomplete(self):
+        with self.assertRaisesRegex(ValueError, "201"):
+            validate([])

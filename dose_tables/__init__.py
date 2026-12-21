@@ -1,0 +1,1 @@
+"""Response tables for the assignment model."""

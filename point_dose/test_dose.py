@@ -1,7 +1,6 @@
 import unittest
 from beam_geometry.geometry import ORIGIN, prepare_beam
-from beam_geometry.scene import from_trace
-from beam_geometry.test_geometry import fixture_trace
+from beam_geometry.directions import load_beams
 from .dose import DoseModel, all_dose, masked_dose, one_dose, rate_row
 
 
@@ -27,9 +26,9 @@ class DoseTests(unittest.TestCase):
             self.assertAlmostEqual(all_dose(self.beams,ORIGIN,ids,self.model),gy)
 
     def test_fixture_and_cache(self):
-        beams = from_trace(fixture_trace(),ORIGIN,axes=(80,80,80))
+        beams = load_beams(focus=ORIGIN,axes=(80,80,80))
         row = rate_row(beams,ORIGIN,self.model)
-        for ids in [{b.id for b in beams}, {2,8,9},set()]:
+        for ids in [{b.id for b in beams}, {"A02","A08","A09"},set()]:
             direct = all_dose(beams,ORIGIN,ids,self.model)
             self.assertAlmostEqual(direct,.07*len(ids))
             self.assertAlmostEqual(masked_dose(row,beams,ids,10),direct)

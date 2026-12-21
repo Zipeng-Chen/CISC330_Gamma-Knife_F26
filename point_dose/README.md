@@ -1,9 +1,9 @@
 # Point dose
 
-[Dose functions](dose.py) · [Tests](test_dose.py)
+[Dose functions](dose.py) · [Hand checks](test_dose.py) · [Full-plan checks](../planning/test_planning.py)
 
-For an active beam the simplified dose at a point is time × effective central dose rate × DAF(depth) × RDF(radial distance). A blocked beam or a point outside the axial extent contributes zero. Part B selects evaluation points within the head and provides the assignment's lookup functions and decayed source rate. Sum contributions over the enabled beam IDs.
+For active beam i at P, dose in Gy is exposure in minutes × effective rate in Gy/min × DAF(depth) × RDF(radius). Blocked beams, points outside the head and projections outside the skin-to-exit chord contribute zero. Sum over the enabled IDs. The model has a finite axial extent and keeps the far side of the focus.
 
-**Hand check using test profiles.** Use 10 min at 0.01 Gy/min and a test DAF equal to 0.7 at depth 80 mm and 0.8 at depth 60 mm. The fixture RDF equals 1 on-axis and 0.5 at radius 5 mm. At the centre of a radius-80 sphere, one active beam gives 0.07 Gy, two give 0.14 Gy, and all 201 give 14.07 Gy. At depth 60 mm and radius 5 mm, one beam gives 0.04 Gy.
+For a superior beam through the origin, depth is 80 mm and the central DAF is 0.7. At the effective rate of 0.007587117875 Gy/min, 10 minutes gives 0.0531098 Gy at the origin. A second orthogonal beam entering from +X doubles that to 0.1062197 Gy. At (15, 0, 20) the superior beam has depth 60 mm and radial distance 15 mm. Its factors are 0.8 and 0.5, giving 0.0303485 Gy.
 
-**Practical computation.** Cache unit-time rates in original beam order with `rate_row`. Reuse the rows with `masked_dose` for different exposure times and blocking patterns. Process voxel positions in chunks. With 4,096 positions and 201 beams the doubles occupy about 6.28 MiB plus container overhead. A change to the isocenter, geometry or response tables requires recomputing the affected rates.
+The scalar functions support one point at a time. Cache rates in beam order with `rate_row` and reuse them with `masked_dose`. The [3D evaluator](../planning/field.py) performs the same projections for batches of points. Changing the focus, beam geometry or profiles requires recomputing the rates.
