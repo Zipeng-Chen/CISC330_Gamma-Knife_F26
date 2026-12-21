@@ -1,5 +1,7 @@
 # Gamma Knife to MRI registration
 
+[Study Q&A · Q1](transcript.md)
+
 [Implementation](registration.py) · [Nine marker residuals](verification.txt) · [Tests](test_registration.py)
 
 The first scan uses the rod endpoints on page 1 and the labelled **RAS millimetre table** on page 2. The field of view implies 0.5 mm/pixel. The table already gives physical coordinates, so no further scaling or screen-based sign change is applied. The displayed left/right labels and the radiological viewing description can be confusing. The signed table determines the correspondences.

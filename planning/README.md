@@ -1,5 +1,7 @@
 # Dose computation and plan adjustment
 
+[Study Q&A · Q12–Q14](transcript.md)
+
 ## Final shot
 
 Use one isocentre at (−30, 60, 0) mm, one exposure of **103.0 minutes**, and a **30 mm** nominal beam diameter. [The mask](results/mask.csv) specifies the exposure for each workbook ID. The 122 beams with zero geometric OAR overlap remain active. The other 79 stay blocked.

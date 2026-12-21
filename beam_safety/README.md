@@ -1,5 +1,7 @@
 # Beam safety
 
+[Study Q&A · Q7](transcript.md)
+
 [Overlap calculation](safety.py) · [Tests](test_safety.py) · [Ranked geometry](ranking.csv)
 
 ![Common area of the beam disk and the OAR cross section](overlap.svg)

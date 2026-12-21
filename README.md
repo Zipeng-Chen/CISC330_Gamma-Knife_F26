@@ -8,14 +8,14 @@ All coordinates use MRI RAS in millimetres. Time is in minutes and absorbed dose
 
 ## Assignment guide
 
-| Task | Points | Code and results |
-|---|---:|---|
-| Gamma Knife to MRI transform | 6 | [Registration and marker residuals](gk_to_mri/README.md) |
-| Effective rate, DAF and RDF | 4 + 4 + 4 | [Source decay and lookup tables](dose_tables/README.md) |
-| Beam directions, entry, radial distance and depth | 5 + 7 + 4 + 6 | [Geometry and checks](beam_geometry/README.md) |
-| Beam safety | 10 | [Overlap method and ranking](beam_safety/README.md) |
-| Single-beam and total point dose | 7 + 8 | [Scalar calculations](point_dose/README.md) |
-| Computation design, dose analysis and plan adjustment | 8 + 16 + 11 | [Sampling, figures and final plan](planning/README.md) |
+| Task | Points | Code and results | Study Q&A |
+|---|---:|---|---|
+| Gamma Knife to MRI transform | 6 | [Registration and marker residuals](gk_to_mri/README.md) | [Q1](gk_to_mri/transcript.md) |
+| Effective rate, DAF and RDF | 4 + 4 + 4 | [Source decay and lookup tables](dose_tables/README.md) | [Q2–Q4](dose_tables/transcript.md) |
+| Beam directions, entry, radial distance and depth | 5 + 7 + 4 + 6 | [Geometry and checks](beam_geometry/README.md) | [Q5, Q6, Q8, Q9](beam_geometry/transcript.md) |
+| Beam safety | 10 | [Overlap method and ranking](beam_safety/README.md) | [Q7](beam_safety/transcript.md) |
+| Single-beam and total point dose | 7 + 8 | [Scalar calculations](point_dose/README.md) | [Q10–Q11](point_dose/transcript.md) |
+| Computation design, dose analysis and plan adjustment | 8 + 16 + 11 | [Sampling, figures and final plan](planning/README.md) | [Q12–Q14](planning/transcript.md) |
 
 ## Reproduce
 

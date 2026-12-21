@@ -1,5 +1,7 @@
 # Source decay and beam profiles
 
+[Study Q&A · Q2–Q4](transcript.md)
+
 [Table generator](tables.py) · [Depth values](DAF.csv) · [Radial values](RDF.csv) · [Tests](test_tables.py)
 
 The nominal per-beam rate at commissioning is 0.01 Gy/min. With 2.1 years of service and the [IAEA cobalt-60 half-life of 5.2714 years](https://www-pub.iaea.org/MTCD/Publications/PDF/te_1340_web.pdf#page=48),

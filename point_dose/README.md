@@ -1,5 +1,7 @@
 # Point dose
 
+[Study Q&A · Q10–Q11](transcript.md)
+
 [Dose functions](dose.py) · [Hand checks](test_dose.py) · [Full-plan checks](../planning/test_planning.py)
 
 For active beam i at P, dose in Gy is exposure in minutes × effective rate in Gy/min × DAF(depth) × RDF(radius). Blocked beams, points outside the head and projections outside the skin-to-exit chord contribute zero. Sum over the enabled IDs. The model has a finite axial extent and keeps the far side of the focus.

@@ -1,5 +1,7 @@
 # Beam geometry
 
+[Study Q&A · Q5, Q6, Q8, Q9](transcript.md)
+
 [Workbook importer](directions.py) · [201 directions](directions.csv) · [Geometry](geometry.py) · [Tests](test_geometry.py)
 
 The instructor's Excel workbook provides the beam travel angles on **Beam angles** and independent columns for checking the calculation on **Source XYZ**. The CSV preserves the workbook IDs and source offsets. No parameters come from either interactive illustration.
