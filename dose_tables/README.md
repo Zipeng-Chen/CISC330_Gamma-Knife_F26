@@ -1,4 +1,4 @@
-# Source Decay and Beam Profiles — Q2, Q3 and Q4
+# Source Decay and Beam Profiles: Q2, Q3 and Q4
 
 [Study Q&A · Q2–Q4](transcript.md) · [Table Generator](tables.py) · [Depth Values](DAF.csv) · [Radial Values](RDF.csv) · [Unit Tests](test_tables.py)
 
@@ -36,7 +36,7 @@ The initial beam diameter is derived from the prescribed PTV diameter rather tha
 
 The DAF and RDF are dimensionless relative dose-response factors.
 
-## 3. Q2 — Effective Dose Rate
+## 3. Q2: Effective Dose Rate
 
 ### 3.1 Radioactive Decay Model
 
@@ -105,7 +105,7 @@ The calculated remaining fraction of 75.87% is consistent with this expectation.
 
 The effective dose rate is applied once per beam contribution, before summation over the active beams.
 
-## 4. Q3 — Dose Absorption Function (DAF)
+## 4. Q3: Dose Absorption Function (DAF)
 
 ### 4.1 Depth-Dependent Dose Model
 
@@ -217,7 +217,7 @@ The calculated results reproduce all reference anchor points. The nonzero DAF at
 
 The separate beam geometry calculation determines whether a point lies within the valid skin-to-exit interval of an individual beam.
 
-## 5. Q4 — Radial Dose Function (RDF)
+## 5. Q4: Radial Dose Function (RDF)
 
 ### 5.1 Initial Beam Diameter
 
