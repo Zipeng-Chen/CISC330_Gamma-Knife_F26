@@ -1,4 +1,4 @@
-# Point Dose — Q10 and Q11
+# Point Dose: Q10 and Q11
 
 [Study Q&A · Q10–Q11](transcript.md) · [Dose Functions](dose.py) · [Hand Checks](test_dose.py) · [Full-Plan Checks](../planning/test_planning.py)
 
