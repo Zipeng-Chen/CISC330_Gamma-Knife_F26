@@ -1,4 +1,4 @@
-# Gamma Knife to MRI Registration — Q1
+# Gamma Knife to MRI Registration Q1
 
 [Study Q&A · Q1](transcript.md) · [Implementation](registration.py) · [Nine Marker Residuals](verification.txt) · [Unit Tests](test_registration.py)
 
