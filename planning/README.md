@@ -684,6 +684,8 @@ The complete configuration is recorded in [mask.csv](results/mask.csv).
 
 The elevated target dose remains a limitation of the selected configuration. The alternative masks were screened for comparison but were not all subjected to the same fine-resolution refinement as the selected plan.
 
+**Final Beam Diameter Justification.** Although the initial beam diameter of 30 mm was derived from the prescribed PTV radius of 15 mm, a numerical sensitivity analysis was performed using [compare_diameters.py](../compare_diameters.py) to compare diameters of 28, 30 and 32 mm. For each diameter, the geometric OAR overlap ranking, beam activation mask, radial dose response and required irradiation time were recalculated. All three selected configurations satisfied the refined dosimetric constraints and passed the 0.25 mm boundary verification. The 28 mm configuration increased the maximum PTV dose to 88.618 Gy, whereas the 32 mm configuration reduced the maximum PTV dose to 69.911 Gy but increased the maximum OAR dose to 13.291 Gy and required reopening eight initially blocked beams. The 30 mm configuration retained a maximum PTV dose of 77.668 Gy and a maximum OAR dose of 8.409 Gy without reopening any blocked beams. Consequently, the 30 mm diameter was retained as a compromise between reducing target overdosage, preserving OAR protection and satisfying the dose fall-off requirement. This numerical comparison supports the final diameter selection rather than relying solely on the anatomical PTV dimensions.
+
 ### 8.6 Justification for Avoiding Additional Adjustments
 
 The assignment identifies several progressively more complex adjustment options.
