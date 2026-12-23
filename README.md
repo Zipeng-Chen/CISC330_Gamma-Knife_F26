@@ -40,3 +40,28 @@ python -m beam_geometry.directions ".\Gamma_Knife_201_Beam_Directions_Longitude_
 ```
 
 [Beam mask](planning/results/mask.csv) · [3D dose array](planning/results/dose_field.npz) · [Dose-volume curves](planning/results/coverage.png) · [Boundary verification](validation.txt)
+
+
+## References
+
+- *Gamma Knife Radiosurgery Treatment Planning*, CISC/CMPE 330 Take-Home Examination (2026): localizer geometry, MRI fiducial coordinates, anatomical dimensions, source decay parameters, prescribed dose response functions, dosimetric constraints, iterative forward planning requirements and grading rubric.
+
+- CISC/CMPE 330 Course Instructor, *Gamma Knife 201 Beam Directions* (2026): instructor-provided Excel workbook containing the 201 beam identifiers, longitude and latitude angles, and Cartesian source coordinates.
+
+- CISC/CMPE 330 Course Instructor, *Interactive Gamma Knife 3D Visualizations and Assignment Clarifications* (2026): illustrative beam geometry, anatomy-based beam diameter selection and clarification regarding numerical parameter sources.
+
+- International Atomic Energy Agency (IAEA), *Manual for Reactor Produced Radioisotopes*, IAEA-TECDOC-1340 (2003): cobalt-60 radioactive decay and the reference half-life of 5.2714 years. https://www-pub.iaea.org/MTCD/Publications/PDF/te_1340_web.pdf#page=48
+
+- NumPy Documentation, *numpy.linalg.svd*: singular value decomposition for rigid-body registration and rotation estimation. https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html
+
+- NumPy Documentation, *numpy.interp*: linear interpolation of the depth-dependent and radial dose response lookup tables. https://numpy.org/doc/stable/reference/generated/numpy.interp.html
+
+- NumPy Documentation, *numpy.percentile*: percentile-based dose–volume statistics, including D95, D50 and D2. https://numpy.org/doc/stable/reference/generated/numpy.percentile.html
+
+- SciPy Documentation, *scipy.spatial.transform.Rotation*: rotation matrix representations and validation of the Gamma Knife-to-MRI rigid transformation. https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Rotation.html
+
+- SciPy Documentation, *Nelder–Mead Optimization*: local numerical refinement of the minimum PTV dose, maximum OAR dose and maximum fall-off shell dose. https://docs.scipy.org/doc/scipy/reference/optimize.minimize-neldermead.html
+
+- Matplotlib Documentation: visualization of depth and radial dose profiles, spatial dose distributions, cumulative dose–volume curves and fall-off shell dose maps. https://matplotlib.org/stable/
+
+- openpyxl Documentation: importing the instructor-provided Excel workbook and validating the supplied beam geometry. https://openpyxl.readthedocs.io/en/stable/
