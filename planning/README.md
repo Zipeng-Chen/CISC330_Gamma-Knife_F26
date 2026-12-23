@@ -690,17 +690,17 @@ The elevated target dose remains a limitation of the selected configuration. The
 
 The assignment identifies several progressively more complex adjustment options.
 
-| Adjustment option | Applied? | Justification |
+| Adjustment option | Applied to final plan? | Justification |
 |---|---|---|
 | Irradiation time adjustment | Yes | Achieved complete sampled PTV coverage. |
-| Additional beam reopening | No | The initial mask satisfies all refined constraints. |
+| Additional beam reopening | No | The initial 122-beam mask satisfies all refined constraints. |
 | Multiple irradiation segments | No | A single exposure satisfies the evaluated constraints. |
 | Multiple isocenters | No | The prescribed single isocenter satisfies the constraints. |
-| Beam diameter adjustments in 2 mm increments | No | The initial 30 mm diameter satisfies the constraints. |
+| Beam diameter adjustments in 2 mm increments | Evaluated; 30 mm retained | Numerical comparison demonstrates a favorable compromise between target overdosage, OAR protection and dose fall-off. |
 
-Changing the beam diameter would require recomputing both the geometric safety ranking and the radial dose response table.
+Alternative beam diameters of 28 mm and 32 mm were evaluated using [compare_diameters.py](../compare_diameters.py), with the geometric safety ranking, radial dose response and irradiation time recalculated for each diameter.
 
-Since the evaluated dose constraints are satisfied without these additional adjustments, the single-shot configuration is retained.
+Based on the dosimetric comparison presented in Section 8.5, the original 30 mm diameter is retained. The final single-shot configuration satisfies all evaluated constraints without requiring additional irradiation segments or isocenters.
 
 ## 9. Final Numerical Verification
 
