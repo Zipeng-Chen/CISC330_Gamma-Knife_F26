@@ -1,4 +1,4 @@
-# Beam Geometry — Q5, Q6, Q8 and Q9
+# Beam Geometry: Q5, Q6, Q8 and Q9
 
 [Study Q&A](transcript.md) · [Workbook Importer](directions.py) · [Beam Directions](directions.csv) · [Geometry](geometry.py) · [Unit Tests](test_geometry.py)
 
@@ -46,7 +46,7 @@ $$
 
 Each beam is represented by an ideal straight centerline converging at the treatment isocenter.
 
-## 3. Q5 — Beam Direction Calculation
+## 3. Q5: Beam Direction Calculation
 
 ### 3.1 Beam Data and Workbook Verification
 
@@ -165,7 +165,7 @@ Four representative beam directions were verified analytically:
 
 All four comparisons satisfied the unit test tolerance of $10^{-12}$, confirming the expected beam orientations.
 
-## 4. Q6 — Skin Entry Points
+## 4. Q6: Skin Entry Points
 
 ### 4.1 Line–Ellipsoid Intersection
 
@@ -331,7 +331,7 @@ $$
 
 The oblique test passed, confirming agreement with the analytical solution and demonstrating that the method also supports non-axis-aligned beam intersections.
 
-## 5. Q8 — Radial Distance from the Beam
+## 5. Q8: Radial Distance from the Beam
 
 For an arbitrary point $\mathbf{P}$, the displacement from the skin entry point is:
 
@@ -393,7 +393,7 @@ $$
 
 The calculated results agree with the hand-calculated perpendicular distances for both axial and oblique beams.
 
-## 6. Q9 — Beam Depth from Skin
+## 6. Q9: Beam Depth from Skin
 
 The signed axial depth is calculated using:
 
