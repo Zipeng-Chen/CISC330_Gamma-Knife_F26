@@ -1,4 +1,4 @@
-# Beam Safety — Q7
+# Beam Safety: Q7
 
 [Study Q&A · Q7](transcript.md) · [Overlap Calculation](safety.py) · [Tests](test_safety.py) · [Ranked Geometry](ranking.csv)
 
@@ -82,7 +82,7 @@ The intersection volume is obtained by integrating the common area of these two 
 
 Three geometric cases are considered.
 
-**Case 1 — Disjoint disks or external tangency**
+**Case 1: Disjoint disks or external tangency**
 
 If the separation satisfies:
 
@@ -96,7 +96,7 @@ $$
 A=0
 $$
 
-**Case 2 — Complete containment**
+**Case 2: Complete containment**
 
 If:
 
@@ -110,7 +110,7 @@ $$
 A=\pi\min(a,b)^2
 $$
 
-**Case 3 — Partial overlap**
+**Case 3: Partial overlap**
 
 When the disks partially intersect, the common region forms a circular lens.
 
